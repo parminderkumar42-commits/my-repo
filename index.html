@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Floating Ram</title>
+
+<style>
+body{
+    background:black;
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+/* container */
+.wrapper{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:18px;
+    width:90%;
+}
+
+/* RAM text */
+.ram{
+    color:white;
+    font-size:40px;
+    text-shadow:
+        0 0 6px coral,
+        0 0 10px coral,
+        0 0 20px coral,
+        0 0 30px coral,
+        0 0 50px coral,
+        0 0 70px coral,
+        0 0 90px red,
+        0 0 120px red,
+        0 0 140px red,
+        0 0 160px coral;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* floating animation */
+@keyframes float{
+    0%   { transform: translateY(0px); opacity:0.7;}
+    50%  { transform: translateY(-25px); opacity:1;}
+    100% { transform: translateY(0px); opacity:0.7;}
+}
+
+/* random delays for natural floating */
+.ram:nth-child(odd){ animation-duration:4s;}
+.ram:nth-child(even){ animation-duration:3s;}
+.ram:nth-child(3n){ animation-duration:5s;}
+
+</style>
+</head>
+
+<body>
+    <a href="design.html">click here</a>
+
+<div class="wrapper">
+
+<!-- RAM repeated 108 times -->
+<span class="ram">राम</span>
+<span class="ram">राम</span>
+<span class="ram">राम</span>
+<span class="ram">राम</span>
+<span class="ram">राम</span>
+<span class="ram">राम</span>
+<span class="ram">राम</span>
+<span class="ram">राम</span>
+<span class="ram">राम</span>
+<span class="ram">राम</span>
+<span class="ram">राम</span>
+<span class="ram">राम</span>
+
+<!-- copy this block multiple times -->
+
+</div>
+
+<script>
+/* auto create 108 times */
+const wrapper=document.querySelector('.wrapper');
+wrapper.innerHTML='';
+for(let i=0;i<108;i++){
+    const s=document.createElement('span');
+    s.className='ram';
+    s.textContent='राम';
+    s.style.animationDelay=(Math.random()*3)+'s';
+    wrapper.appendChild(s);
+}
+</script>
+
+</body>
+</html>
